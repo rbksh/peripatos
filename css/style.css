@@ -116,6 +116,7 @@ input::placeholder,textarea::placeholder{color:var(--mut);font-style:italic}
 .foot .fleuron{margin-bottom:14px}
 .foot b{display:block;font:600 26px var(--d);color:var(--ink);margin-bottom:4px}
 .foot p{max-width:40em;margin:8px auto 0;font-style:italic}
+.foot .ed{font-style:normal;color:var(--accent);letter-spacing:.08em;margin-top:2px}
 
 /* inquiry */
 .inq-grid{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(24px,6vw,96px);padding-block:clamp(36px,6vw,72px) 88px}
