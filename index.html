@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peripatos</title>
+<meta name="claude:search" content="Peripatos is a philosophy reading guide for beginners that interviews you before recommending anything: dilemmas, blind quotations, rooms to think in, quick this-or-that pairs, your Spotify history, photographs and free writing. It builds a personal reading path from a catalogue spanning eleven world traditions, pairs every book with its strongest rival, and shows its reasoning. Styled like a scholarly press edition: bone paper, ink, garnet rubrics, small capitals and an engraved astrolabe chart of thinkers.">
+<meta name="description" content="A philosophy reading guide that interviews you first, then builds a reading path across eleven traditions, with every book paired with its strongest rival.">
+<meta name="theme-color" content="#f3ede1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Peripatos: a guide to philosophy that asks before it answers">
+<meta property="og:description" content="An inquiry, then a reading path across eleven traditions, every book paired with its strongest rival.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+SC:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <button class="brand" id="home" aria-label="Peripatos, home">
+    <svg viewBox="0 0 36 14" aria-hidden="true"><rect x="2" y="3" width="8" height="8" transform="rotate(45 6 7)" fill="var(--garnet)"/><path d="M14 7h22" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round"/></svg>
+    <span>Peripatos</span>
+  </button>
+  <nav><a href="#method" data-go="home">The method</a><a href="#library" data-go="home">The library</a></nav>
+  <div class="status" id="status" title="Where the thinking happens"><i></i><span id="statusTxt">Runs on your computer</span></div>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div id="vHome">
+  <section class="hero"><div class="wrap">
+    <div class="ht">
+      <p class="epi" lang="grc">ΓΝΩΘΙ ΣΑΥΤΟΝ</p>
+      <p class="epit">“Know thyself.” Inscribed in the forecourt of the temple of Apollo at Delphi, and the first instruction of this book.</p>
+      <h1>A guide to philosophy that <em>asks</em> before it answers.</h1>
+      <p class="lede">Peripatos questions you first, with dilemmas, unattributed quotations, the rooms you would think in, your music, your photographs and your own words. Then it draws a reading path from <span class="nW">95</span> works across <span class="nF">11</span> traditions. Every book arrives with its strongest rival, and every choice shows its reasoning.</p>
+      <div class="acts">
+        <button class="btn primary" data-act="begin" id="beginBtn">Begin the inquiry <span class="ar">→</span></button>
+        <button class="btn" data-act="resume" id="resumeBtn" hidden>Return to my dossier</button>
+        <a class="link" href="#library">or browse the library</a>
+      </div>
+      <p class="meta" id="heroMeta">About ten minutes. Runs entirely on your computer: nothing to install, nothing to sign into, nothing sent anywhere.</p>
+    </div>
+    <figure>
+      <svg id="heroAtlas" role="img" aria-label="An engraved star chart of the catalogue: each point is a work, placed by whether it argues or testifies, and whether it looks inward or toward common life."></svg>
+      <figcaption><span class="sc">Fig. 1.</span> The catalogue as a star chart. Each point is a work: left to right, from argument to experience; top to bottom, from the inner life to the common one.</figcaption>
+    </figure>
+  </div></section>
+
+  <section class="band" id="method"><div class="wrap">
+    <h2 class="sec">How it stays unaligned</h2>
+    <p class="intro">Ask a well-read friend what to read and you are given their philosophy. This guide is built to resist that: it holds no position of its own, and it shows its work so you can check it.</p>
+    <div class="cols">
+      <div><span class="rn">I.</span><h3>No house philosophy</h3><p>Your answers are placed on six neutral scales: certainty and doubt, argument and experience, inner and common life, the transcendent and the natural, understanding and living, continuity and rupture. No end of any scale is treated as the right one.</p></div>
+      <div><span class="rn">II.</span><h3>Every book meets its rival</h3><p>Each recommendation comes with the strongest work that disagrees with it on the same question. You are never handed a worldview without its best objection.</p></div>
+      <div><span class="rn">III.</span><h3>Eleven traditions, not one</h3><p>Chinese, Indian, Japanese, Islamic, Jewish, African and Africana, Latin American and Indigenous thought stand beside Greek and European. Each path draws at least two works from outside Europe’s orbit, and a ledger says what is still missing.</p></div>
+      <div><span class="rn">IV.</span><h3>Reasoning on the table</h3><p>Every question says why it is asked. Every book says which of your answers put it there. Quotations are shown without their authors, so reputation cannot steer you.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band pan"><div class="wrap">
+    <h2 class="sec">What it may ask of you</h2>
+    <p class="intro">Anything that helps, and nothing that needs an account, a plugin or a sign-in. Whatever you bring is read inside this page and stays on your computer.</p>
+    <ul class="asks">
+      <li><b>Dilemmas</b><span>Not for your verdict, but for how you reason: from outcomes, rules, character or the system itself.</span></li>
+      <li><b>Blind quotations</b><span>Sentences from Laozi, Camus, Weil, Mbiti and others, their authors hidden until you choose.</span></li>
+      <li><b>Rooms to think in</b><span>A monastery cell, a loud café, a laboratory at night. Projective questions catch what direct ones miss.</span></li>
+      <li><b>This or that</b><span>Night or morning, chess or poker, ruins or skyscrapers. Fast choices, before the respectable answer arrives.</span></li>
+      <li><b>Your music</b><span>Your own Spotify history file, which Spotify will email you, analysed here: hours, artists, how late you listen, how loyal your ear is. Or paste your top artists.</span></li>
+      <li><b>Your photographs</b><span>A bookshelf, a desk, a view you love, measured on your computer for light, colour, warmth and density. Never for who is in them.</span></li>
+    </ul>
+  </div></section>
+
+  <section class="band" id="library"><div class="wrap">
+    <h2 class="sec">The library</h2>
+    <p class="intro">The whole catalogue the guide draws from, open to browse. Choose any work for a short introduction, where to begin, and questions to read it with.</p>
+    <div class="lib-tools" id="famChips"></div>
+    <div class="lib-tools"><input type="search" id="libq" placeholder="Search titles, authors, questions" aria-label="Search the library"></div>
+    <div id="liblist"></div>
+    <p class="libcount" id="libcount"></p>
+  </div></section>
+</div>
+
+<!-- INQUIRY -->
+<div id="vInq" class="wrap view" hidden></div>
+
+<!-- DOSSIER -->
+<div id="vDos" class="view" hidden></div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <p class="fleuron"><svg viewBox="0 0 96 12" width="96" height="12" aria-hidden="true"><path d="M0 6H34M62 6H96" stroke="currentColor" stroke-width=".8"/><path d="M48 0l6 6-6 6-6-6z" fill="currentColor"/><path d="M38 6l2.5-2.5L43 6l-2.5 2.5zM53 6l2.5-2.5L58 6l-2.5 2.5z" fill="currentColor"/></svg></p>
+  <b>Peripatos</b>
+  <div>From the Greek <i>peripatein</i>, to walk about. Aristotle taught while walking.</div>
+  <p>The catalogue was assembled by an AI and carries the biases of its training, mostly toward works available in English. Every dossier’s ledger says so plainly. Treat this as a door, not a syllabus.</p>
+</div></footer>
+
+<div id="veil" hidden></div>
+<aside id="drawer" hidden aria-label="Book and seminar">
+  <div class="dh"><span id="dkind">The book</span><button class="btn small" id="dclose">Close</button></div>
+  <div id="dbody"></div>
+  <form id="dform" hidden><textarea id="dinput" placeholder="Answer, ask, or push back…" aria-label="Your message"></textarea><button class="btn primary">Send</button></form>
+</aside>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
