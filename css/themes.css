@@ -24,16 +24,26 @@
 
 :root,
 :root[data-palette="burgundy"] {
-  --paper: light-dark(#f6efe2, #150c0e);
-  --paper2: light-dark(#eee3cf, #1e1316);
-  --card: light-dark(#fbf6ec, #1a1013);
-  --ink: light-dark(#231512, #f3e8d7);
-  --mut: light-dark(#6b5a4c, #b8a691);
-  --rule: light-dark(#d9c8a9, #42302f);
-  --accent: light-dark(#6e1423, #e27d89);
-  --on-accent: light-dark(#fbf6ec, #150c0e);
-  --gilt: light-dark(#a8823f, #cfa960);
-  --hi: light-dark(#6e142316, #e27d8924);
+  --paper: light-dark(#f6efe2, #2a0a12);
+  --paper2: light-dark(#eee3cf, #330d17);
+  --card: light-dark(#fbf6ec, #320c16);
+  --ink: light-dark(#231512, #f6ecdc);
+  --mut: light-dark(#6b5a4c, #d6b9ab);
+  --rule: light-dark(#d9c8a9, #5a2430);
+  --accent: light-dark(#6e1423, #f2d29f);
+  --on-accent: light-dark(#fbf6ec, #2a0a12);
+  --gilt: light-dark(#a8823f, #e0b46a);
+  --hi: light-dark(#6e142316, #f2d29f26);
+  /* bands: the pair turned over, ivory on burgundy */
+  --b-paper: light-dark(#5c1020, #3d0e18);
+  --b-card: light-dark(#681526, #481220);
+  --b-ink: #f6ecdc;
+  --b-mut: light-dark(#e6c9bc, #d6b9ab);
+  --b-rule: light-dark(#8a3a48, #6a3240);
+  --b-accent: #f2d29f;
+  --b-on: light-dark(#5c1020, #3d0e18);
+  --b-gilt: #e0b46a;
+  --b-hi: #f2d29f2e;
 }
 
 :root[data-palette="cobalt"] {
@@ -47,19 +57,48 @@
   --on-accent: light-dark(#ffffff, #0a1456);
   --gilt: light-dark(#b6cc00, #7f95ff);
   --hi: light-dark(#e8ff2e, #e8ff2e2e);
+  /* bands: neon on electric cobalt */
+  --b-paper: light-dark(#1d3be6, #1430c4);
+  --b-card: light-dark(#2846f0, #1a38d0);
+  --b-ink: #ffffff;
+  --b-mut: #d3dbff;
+  --b-rule: light-dark(#5670f2, #4562e0);
+  --b-accent: #e8ff2e;
+  --b-on: #0a1456;
+  --b-gilt: #e8ff2e;
+  --b-hi: #e8ff2e33;
 }
 
 :root[data-palette="sage"] {
-  --paper: light-dark(#eff1e6, #111912);
-  --paper2: light-dark(#e3e8d8, #172119);
-  --card: light-dark(#f7f8f1, #141d16);
-  --ink: light-dark(#1c2a20, #e3eadb);
-  --mut: light-dark(#59695a, #a0b09f);
-  --rule: light-dark(#c4cdb8, #2e3c30);
-  --accent: light-dark(#4b6b52, #a8c6a3);
-  --on-accent: light-dark(#f7f8f1, #111912);
-  --gilt: light-dark(#998752, #cab879);
-  --hi: light-dark(#4b6b5220, #a8c6a326);
+  --paper: light-dark(#eff1e6, #172a1e);
+  --paper2: light-dark(#e3e8d8, #1c3224);
+  --card: light-dark(#f7f8f1, #1b2f22);
+  --ink: light-dark(#1c2a20, #edf1e5);
+  --mut: light-dark(#59695a, #b6c6b2);
+  --rule: light-dark(#c4cdb8, #34503d);
+  --accent: light-dark(#4b6b52, #c9dcc0);
+  --on-accent: light-dark(#f7f8f1, #172a1e);
+  --gilt: light-dark(#998752, #d6c88f);
+  --hi: light-dark(#4b6b5220, #c9dcc026);
+  /* bands: pale sage ivory on muted forest */
+  --b-paper: light-dark(#3f5c46, #233b2b);
+  --b-card: light-dark(#46654d, #294433);
+  --b-ink: #f1f3e8;
+  --b-mut: #d2ddca;
+  --b-rule: light-dark(#6a8670, #42604c);
+  --b-accent: #e7efd6;
+  --b-on: light-dark(#3f5c46, #233b2b);
+  --b-gilt: #d9c98d;
+  --b-hi: #e7efd62e;
+}
+
+/* Bands and the colophon wear the palette turned over. Every component inside
+   reads the same variable names, so it adapts without its own rules. */
+.pan, .foot {
+  --paper: var(--b-paper); --paper2: var(--b-paper); --card: var(--b-card);
+  --ink: var(--b-ink); --mut: var(--b-mut); --rule: var(--b-rule);
+  --accent: var(--b-accent); --on-accent: var(--b-on); --gilt: var(--b-gilt); --hi: var(--b-hi);
+  background: var(--b-paper); color: var(--b-ink);
 }
 
 :root { color-scheme: light dark; }
