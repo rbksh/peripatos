@@ -4,6 +4,8 @@
 
 **A philosophy reading guide that asks before it answers.**
 
+**Try it: [rbksh.github.io/peripatos](https://rbksh.github.io/peripatos/)**
+
 Peripatos interviews you first, with dilemmas, unattributed quotations, the rooms you would think in, your music, your photographs and your own words. Then it draws a reading path from 95 works across 11 traditions. Every book comes with its strongest rival, every choice shows its working, and every pick is tested for how much it depends on any single answer.
 
 ---
