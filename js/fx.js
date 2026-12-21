@@ -170,7 +170,11 @@ const FX = (() => {
      Velocity tilt: a card leans in the direction the pointer is moving, by how
      fast it moves, then rights itself on a spring.
   --------------------------------------------------------------------------- */
-  const tilts = new Map();   // element -> { angle, velocity, target, lastX, lastT }
+  const tilts = new Map();   // element -> { angle, velocity, target }: cards still moving
+  // The pointer's last position is kept apart from the springs: a card that has
+  // come to rest is dropped from `tilts`, and its speed must still be measurable
+  // on the very next move.
+  let lastPX = null, lastPT = 0;
   let tiltFrame = 0;
   function tiltLoop() {
     tiltFrame = 0;
@@ -186,14 +190,15 @@ const FX = (() => {
     if (tilts.size) tiltFrame = requestAnimationFrame(tiltLoop);
   }
   document.addEventListener("pointermove", e => {
+    const px = lastPX, pt = lastPT;
+    lastPX = e.clientX; lastPT = e.timeStamp;
     if (!finePointer.matches || calm()) return;
     const el = e.target.closest?.("[data-tilt]");
-    if (!el) return;
-    const s = tilts.get(el) || { angle: 0, velocity: 0, target: 0, lastX: e.clientX, lastT: e.timeStamp };
-    const dt = Math.max(8, e.timeStamp - s.lastT);
-    const speed = (e.clientX - s.lastX) / dt;          // pixels per millisecond
+    if (!el || px === null || e.timeStamp - pt > 120) return;   // no recent movement to measure
+    const s = tilts.get(el) || { angle: 0, velocity: 0, target: 0 };
+    const dt = Math.max(8, e.timeStamp - pt);
+    const speed = (e.clientX - px) / dt;               // pixels per millisecond
     s.target = clamp(s.target + speed * 4, -9, 9);
-    s.lastX = e.clientX; s.lastT = e.timeStamp;
     tilts.set(el, s);
     if (!tiltFrame) tiltFrame = requestAnimationFrame(tiltLoop);
   }, { passive: true });
