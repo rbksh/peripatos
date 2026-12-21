@@ -26,80 +26,12 @@ function seq(){const ex=S.mode==="local"?S.extra.map(id=>EXTRA.find(e=>e.id===id
 function ansText(q,a){if(a==null)return "";if(q.type==="choice"||q.type==="plates")return q.opts[a]?.l||"";if(q.type==="multi"||q.type==="quotes")return a.map(i=>q.opts[i]?.l+(q.by||q.opts[i]?.by?` (${q.opts[i].by})`:"")).join("; ");if(q.type==="pairs")return a.map((sd,i)=>sd==null?null:`${q.opts[i][sd].l} over ${q.opts[i][1-sd].l}`).filter(Boolean).join("; ");if(q.type==="scale")return q.labels[a];if(q.type==="aiscale")return `${a+1} on a scale of 1 (“${q.opts[0]?.l}”) to 5 (“${q.opts[1]?.l}”)`;return String(a)}
 function answered(q){const a=S.a[q.id];if(q.type==="evidence")return S.ev.g.length||S.ev.music||S.ev.loved||S.ev.writing||IMGS.length;if(q.type==="pairs")return Array.isArray(a)&&a.some(x=>x!=null);if(Array.isArray(a))return a.length>0;if(typeof a==="string")return a.trim().length>0;return a!=null}
 
-/* ---------- profile & scoring ---------- */
+/* ---------- profile & scoring ----------
+   The scoring rules live in js/engine.js. These wrappers hand it the current answers. */
 function profile(){
-  const ax=[0,0,0,0,0,0],tp={},fmt={};let diff=3,hours=4,style=null;
-  const add=(o,k=1)=>{if(!o)return;for(const[key,v] of Object.entries(o.ax||{}))ax[L.indexOf(key)]+=v*k;for(const t of o.tp||[])tp[t]=(tp[t]||0)+k;for(const f of o.f||[])fmt[f]=1;if(o.h)hours=o.h;if(o.st)style=o.st};
-  const kw=(txt,k=1)=>{if(!txt)return;for(const[re,ts] of KW)if(re.test(txt))for(const t of ts)tp[t]=(tp[t]||0)+k};
-  for(const q of seq()){const a=S.a[q.id];if(a==null||q.type==="evidence")continue;
-    if(q.ai){kw(ansText(q,a),1);continue}
-    if(q.type==="choice"||q.type==="plates")add(q.opts[a]);
-    else if(q.type==="multi"||q.type==="quotes")a.forEach(i=>add(q.opts[i],q.id==="asks"?2:1));
-    else if(q.type==="pairs")a.forEach((sd,i)=>{if(sd!=null)add(q.opts[i][sd],.6)});
-    else if(q.type==="scale"){if(q.diff)diff=a+1;else ax[L.indexOf(q.axis)]+=(a-2)}
-    else if(q.type==="text")kw(a,1.5)}
-  S.ev.g.forEach(i=>add(GENRES[i],.5));kw(S.ev.music,.3);evNotes().forEach(n=>add(n,n.k||1));kw(S.ev.loved,1);kw(S.ev.writing,1);kw(S.ev.img,.5);
-  return {ax:ax.map(v=>clamp(v/2.2,-2,2)),tp,fmt,diff,hours,style}}
-function dist(a,b){return Math.hypot(...a.map((v,i)=>v-b[i]))}
-function score(w,P){
-  const d=dist(w.ax,P.ax);
-  const top=Object.values(P.tp).sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b,0)||1;
-  const tf=Math.min(1,w.tp.reduce((s,t)=>s+(P.tp[t]||0),0)/top);
-  const ff=Object.keys(P.fmt).length?(P.fmt[w.f]?1:0):.5;
-  const df=1-Math.abs(w.d-P.diff)/4;
-  const lp=P.hours<=1&&w.p>300?.06:0;
-  return {s:.42*(1-d/9.8)+.3*tf+.1*ff+.18*df-lp,d,tf}}
-function rank(P){return LIB.map(w=>({w,...score(w,P)})).sort((a,b)=>b.s-a.s)}
-
-function localPath(P){
-  const R=rank(P),used=new Set(),fams=new Set(),path=[];
-  const nonW=()=>path.filter(p=>!WEST.has(p.w.fam)).length;
-  const take=(role,...preds)=>{for(const pred of preds){const r=R.find(r=>!used.has(r.w.id)&&pred(r));if(r){used.add(r.w.id);fams.add(r.w.fam);path.push({role,w:r.w});return}}};
-  take("threshold",r=>r.w.d<=2&&r.w.p<=250,r=>r.w.d<=2);
-  take("core",r=>!fams.has(r.w.fam));
-  take("core",r=>!fams.has(r.w.fam)&&(nonW()>0||!WEST.has(r.w.fam)),r=>!fams.has(r.w.fam));
-  take("core",r=>!fams.has(r.w.fam)&&(nonW()>1||!WEST.has(r.w.fam)),r=>!fams.has(r.w.fam),r=>true);
-  // stranger: shares questions, comes from far away on the axes and from an unused tradition
-  const needNW=nonW()<2;
-  const st=LIB.filter(w=>!used.has(w.id)&&!fams.has(w.fam)&&(!needNW||!WEST.has(w.fam))).map(w=>{const s=score(w,P);return {w,v:s.tf*.65+(s.d/9.8)*.35}}).sort((a,b)=>b.v-a.v)[0];
-  if(st){used.add(st.w.id);fams.add(st.w.fam);path.push({role:"stranger",w:st.w})}
-  take("summit",r=>r.w.d>=4&&r.w.d>=Math.min(5,P.diff),r=>r.w.d>=4);
-  path.forEach(p=>{p.c=counterFor(p.w,used)});
-  return path}
-function counterFor(w,used){
-  const c=LIB.filter(x=>!used.has(x.id)&&x.a!==w.a&&x.tp.some(t=>w.tp.includes(t))).map(x=>({x,v:dist(x.ax,w.ax)+.4*x.tp.filter(t=>w.tp.includes(t)).length})).sort((a,b)=>b.v-a.v)[0];
-  if(!c)return null;used.add(c.x.id);return c.x}
-function whyLocal(w,P,role){
-  const idx=[0,1,2,3,4,5].filter(i=>Math.abs(P.ax[i])>=.6&&w.ax[i]!==0&&Math.sign(P.ax[i])===Math.sign(w.ax[i])).sort((i,j)=>Math.abs(P.ax[j])-Math.abs(P.ax[i])).slice(0,2);
-  const poles=idx.map(i=>AX[i][P.ax[i]>0?1:0].toLowerCase());
-  const shared=w.tp.filter(t=>P.tp[t]).sort((a,b)=>P.tp[b]-P.tp[a]).slice(0,2).map(t=>TOP[t].toLowerCase());
-  let r=w.w+" ";
-  if(poles.length)r+=`It meets your lean toward ${poles.join(" and ")}`;
-  if(shared.length)r+=(poles.length?", and ":"It speaks to ")+`your questions about ${shared.join(" and ")}`;
-  if(poles.length||shared.length)r+=".";
-  if(role==="stranger")r+=" It comes from a tradition your answers did not point to directly; kinship across that distance is often where reading gets interesting.";
-  if(role==="summit")r+=" Keep it for later in the path.";
-  return r}
-const nm=x=>/^(Various|The Pali canon)$/.test(x.a)?"the "+x.t:x.a.replace(/^attributed to /,"");
-function whyCounter(w,c){
-  let i=0,m=-1;w.ax.forEach((v,k)=>{const g=Math.abs(v-c.ax[k]);if(g>m){m=g;i=k}});
-  const t=c.tp.find(t=>w.tp.includes(t));
-  return `Where ${nm(w)} leans toward ${AX[i][w.ax[i]>c.ax[i]?1:0].toLowerCase()}, ${nm(c)} pulls toward ${AX[i][c.ax[i]>w.ax[i]?1:0].toLowerCase()}${t?`, on the same question of ${TOP[t].toLowerCase()}`:""}. Read it to test whether your agreement survives the best case against it.`}
-function localDossier(P){
-  const idx=[0,1,2,3,4,5].sort((i,j)=>Math.abs(P.ax[j])-Math.abs(P.ax[i]));
-  const [i,j]=idx,pos=k=>P.ax[k]>0?1:0;
-  const title=Math.abs(P.ax[i])<.5?"The Open Reader":`The ${ADJ[i][pos(i)]} ${NOUN[j][pos(j)]}`;
-  const tops=Object.entries(P.tp).sort((a,b)=>b[1]-a[1]).slice(0,3).map(e=>e[0]);
-  let text=idx.slice(0,3).filter(k=>Math.abs(P.ax[k])>=.5).map(k=>POLE[k][pos(k)]).join(" ");
-  if(!text)text="Your answers did not pull hard in any direction. That is useful information: you are not yet committed, so the path below spreads widely.";
-  if(tops.length)text+=` The questions you return to are ${tops.map(t=>TOP[t].toLowerCase()).join(", ").replace(/, ([^,]*)$/," and $1")}.`;
-  const ST={outcomes:"In the dilemma you reasoned from outcomes, the consequentialist instinct.",duty:"In the dilemma you held to a rule, the instinct behind duty ethics.",character:"In the dilemma you asked what the act would make of you, the instinct behind virtue ethics.",system:"In the dilemma you questioned the setup itself, the instinct of critical theory."};
-  const tens=[];if(P.style)tens.push(ST[P.style]);
-  const lo=idx.slice(3).filter(k=>Math.abs(P.ax[k])<.4).map(k=>`${AX[k][0].toLowerCase()} and ${AX[k][1].toLowerCase()}`);
-  if(lo.length)tens.push(`You sit undecided between ${lo.join("; and between ")}. Those are the places the rival readings will press hardest.`);
-  const path=localPath(P).map(p=>({id:p.w.id,role:p.role,why:whyLocal(p.w,P,p.role),start:p.w.s,counter:p.c?{id:p.c.id,why:whyCounter(p.w,p.c)}:null}));
-  const carry=(tops.length?tops:["meaning","knowledge","ethics"]).map(t=>CARRY[t]);
-  return {src:"local",axes:P.ax,title,text:text+" A temperament is a starting point, not a verdict, which is why every book below comes with its rival.",tens,path,carry,disc:""}}
+  return Engine.buildProfile({questions:seq(),answers:S.a,describe:ansText,genres:S.ev.g.map(i=>GENRES[i]),
+    musicText:S.ev.music,evidenceNotes:evNotes(),loved:S.ev.loved,writing:S.ev.writing,imageText:S.ev.img})}
+const rank=Engine.rank, localDossier=Engine.writeDossier;
 
 /* ---------- AI ---------- */
 const SYS=`You are the interlocutor inside “Peripatos”, a tool that helps a beginner find philosophy worth reading. Your overriding rule is non-partisanship: you have no school and no favourite philosopher. Actively correct for the English-language and European bias of your training: treat Chinese, Indian, Japanese, Islamic, Jewish, African and Africana, Latin American and Indigenous thought as equals of Greek and European philosophy, while never including anything as a token. Never infer or mention ethnicity, age, gender, body, health, religion, sexuality, politics or wealth from images; use only what the person states.`;
