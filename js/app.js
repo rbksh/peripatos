@@ -499,6 +499,9 @@ function start(data){
   if(data&&data.v===1)S=Object.assign(fresh(),data);
   else{try{const d=JSON.parse(localStorage.getItem(LS)||"null");if(d&&d.v===1)S=Object.assign(fresh(),d)}catch(e){}}
   if(S.view==="inq"&&!seq()[S.step])S.step=Math.max(0,seq().length-1);
+  // A dossier saved by an older version of the engine lacks the new working
+  // (scores, stability, bridges). Redraw it from the saved answers.
+  if(S.dos&&S.dos.src==="local"&&!S.dos.path?.[0]?.score){try{S.dos=localDossier()}catch(e){}}
   applyTheme();renderChips();renderLib();setStatus();show(S.dos&&S.view==="dos"?"dos":S.view==="inq"?"inq":"home");
   window.claude?.hot?.snapshot?.(()=>S);
 }
